@@ -40,19 +40,19 @@ const Login = () => {
   return (
     <div className="min-h-screen flex items-center justify-center px-4 py-12 futuristic-grid relative overflow-hidden">
       
-      {/* Gold ambient glow */}
-      <div className="fixed top-0 right-0 w-[500px] h-[500px] bg-gradient-to-bl from-yellow-500/[0.06] to-transparent rounded-full blur-3xl pointer-events-none" />
-      <div className="fixed bottom-0 left-0 w-[300px] h-[300px] bg-gradient-to-tr from-yellow-500/[0.04] to-transparent rounded-full blur-3xl pointer-events-none" />
+      {/* Red ambient glow */}
+      <div className="fixed top-0 right-0 w-[500px] h-[500px] bg-gradient-to-bl from-brandRed-500/[0.06] to-transparent rounded-full blur-3xl pointer-events-none" />
+      <div className="fixed bottom-0 left-0 w-[300px] h-[300px] bg-gradient-to-tr from-brandRed-500/[0.04] to-transparent rounded-full blur-3xl pointer-events-none" />
 
       <div className="w-full max-w-md z-10">
         
         {/* Logo Header */}
         <div className="text-center mb-8">
           <Link to="/" className="inline-flex items-center gap-3 mb-6">
-            <div className="w-9 h-9 bg-yellow-500 rounded-xl shadow-lg shadow-yellow-500/20 flex items-center justify-center">
-              <Zap className="w-5 h-5 text-slate-950" />
+            <div className="w-9 h-9 bg-brandRed-500 rounded-xl shadow-lg shadow-brandRed-500/20 flex items-center justify-center">
+              <Zap className="w-5 h-5 text-white" />
             </div>
-            <span className="text-lg font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-yellow-400">
+            <span className="text-lg font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-brandRed-400">
               BuildHub AI
             </span>
           </Link>
@@ -85,7 +85,7 @@ const Login = () => {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full pl-11 pr-4 py-3.5 bg-slate-950/60 border border-slate-800 focus:border-yellow-500/50 focus:ring-1 focus:ring-yellow-500/30 rounded-2xl text-sm text-white placeholder-slate-600 transition-all outline-none"
+                  className="w-full pl-11 pr-4 py-3.5 bg-slate-950/60 border border-slate-800 focus:border-brandRed-500/50 focus:ring-1 focus:ring-brandRed-500/30 rounded-2xl text-sm text-white placeholder-slate-600 transition-all outline-none"
                   placeholder="name@domain.com"
                   required
                 />
@@ -105,7 +105,7 @@ const Login = () => {
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full pl-11 pr-4 py-3.5 bg-slate-950/60 border border-slate-800 focus:border-yellow-500/50 focus:ring-1 focus:ring-yellow-500/30 rounded-2xl text-sm text-white placeholder-slate-600 transition-all outline-none"
+                  className="w-full pl-11 pr-4 py-3.5 bg-slate-950/60 border border-slate-800 focus:border-brandRed-500/50 focus:ring-1 focus:ring-brandRed-500/30 rounded-2xl text-sm text-white placeholder-slate-600 transition-all outline-none"
                   placeholder="••••••••"
                   required
                 />
@@ -116,7 +116,7 @@ const Login = () => {
             <button
               type="submit"
               disabled={loading}
-              className="btn-glass-gold btn-glass-gold-sm w-full disabled:opacity-40"
+              className="btn-glass-red btn-glass-red-sm w-full disabled:opacity-40"
             >
               {loading ? (
                 <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
@@ -133,7 +133,7 @@ const Login = () => {
         <div className="text-center mt-6">
           <p className="text-sm text-slate-500">
             Don't have an account?{' '}
-            <Link to="/register" className="text-yellow-500 hover:text-yellow-400 hover:underline font-semibold">
+            <Link to="/register" className="text-brandRed-500 hover:text-brandRed-400 hover:underline font-semibold">
               Create an account
             </Link>
           </p>

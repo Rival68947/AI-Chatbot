@@ -20,33 +20,33 @@ const LandingPage = () => {
   return (
     <div className="min-h-screen futuristic-grid overflow-hidden flex flex-col font-sans text-white relative">
       
-      {/* Subtle gold radial glow in corner */}
-      <div className="fixed top-0 right-0 w-[600px] h-[600px] bg-gradient-to-bl from-yellow-500/[0.07] to-transparent rounded-full blur-3xl pointer-events-none" />
-      <div className="fixed bottom-0 left-0 w-[400px] h-[400px] bg-gradient-to-tr from-yellow-500/[0.04] to-transparent rounded-full blur-3xl pointer-events-none" />
+      {/* Subtle red radial glow in corner */}
+      <div className="fixed top-0 right-0 w-[600px] h-[600px] bg-gradient-to-bl from-brandRed-500/[0.07] to-transparent rounded-full blur-3xl pointer-events-none" />
+      <div className="fixed bottom-0 left-0 w-[400px] h-[400px] bg-gradient-to-tr from-brandRed-500/[0.04] to-transparent rounded-full blur-3xl pointer-events-none" />
 
       {/* Header */}
       <header className="w-full max-w-7xl mx-auto px-6 py-6 flex justify-between items-center z-10">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 bg-yellow-500 rounded-xl shadow-lg shadow-yellow-500/20 flex items-center justify-center">
-            <Zap className="w-5 h-5 text-slate-950" />
+          <div className="w-9 h-9 bg-brandRed-500 rounded-xl shadow-lg shadow-brandRed-500/20 flex items-center justify-center">
+            <Zap className="w-5 h-5 text-white" />
           </div>
-          <span className="text-lg font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-yellow-400">
+          <span className="text-lg font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-brandRed-400">
             BuildHub AI
           </span>
         </div>
         <div className="flex items-center gap-4">
           <button
             onClick={toggleTheme}
-            className="p-2.5 rounded-xl border border-slate-800 text-slate-400 hover:text-yellow-400 hover:border-yellow-500/30 transition-all duration-200"
+            className="p-2.5 rounded-xl border border-slate-800 text-slate-400 hover:text-brandRed-400 hover:border-brandRed-500/30 transition-all duration-200"
             aria-label="Toggle Theme"
           >
-            {darkMode ? <Sun className="w-5 h-5 text-yellow-400" /> : <Moon className="w-5 h-5" />}
+            {darkMode ? <Sun className="w-5 h-5 text-brandRed-400" /> : <Moon className="w-5 h-5" />}
           </button>
           
           {user ? (
             <Link
               to="/chat"
-              className="btn-glass-gold btn-glass-gold-sm text-sm"
+              className="btn-glass-red btn-glass-red-sm text-sm"
             >
               Go to Chat
             </Link>
@@ -60,7 +60,7 @@ const LandingPage = () => {
               </Link>
               <Link
                 to="/register"
-                className="btn-glass-gold btn-glass-gold-sm text-sm"
+                className="btn-glass-red btn-glass-red-sm text-sm"
               >
                 Sign Up
               </Link>
@@ -73,22 +73,22 @@ const LandingPage = () => {
       <main className="flex-grow flex flex-col justify-center items-center px-6 py-12 z-10 max-w-7xl mx-auto w-full">
         <div className="text-center max-w-3xl space-y-6">
 
-          {/* Animated Orb */}
+          {/* Animated Fusion Core */}
           <div className="relative w-36 h-36 mx-auto mb-4 flex items-center justify-center animate-float">
-            <div className="absolute w-32 h-32 rounded-full bg-gradient-to-tr from-yellow-500 via-amber-500 to-yellow-600 blur-3xl opacity-20 animate-pulse-slow"></div>
-            <div className="absolute w-24 h-24 rounded-full border border-yellow-500/10 bg-gradient-to-tr from-yellow-500/5 to-transparent animate-spin-slow"></div>
-            <div className="absolute w-20 h-20 bg-gradient-to-br from-yellow-300 via-amber-500 to-yellow-600 orb-sphere opacity-80"></div>
+            <div className="absolute w-32 h-32 rounded-full bg-gradient-to-tr from-brandRed-500 via-rose-500 to-brandRed-600 blur-3xl opacity-20 animate-pulse-slow"></div>
+            <div className="absolute w-24 h-24 rounded-full border border-brandRed-500/10 bg-gradient-to-tr from-brandRed-500/5 to-transparent animate-spin-slow"></div>
+            <div className="absolute w-20 h-20 bg-gradient-to-br from-white via-brandRed-500 to-brandRed-600 orb-sphere opacity-85"></div>
             <div className="absolute w-20 h-20 rounded-full bg-gradient-to-br from-white/20 via-transparent to-transparent opacity-60 pointer-events-none"></div>
             <div className="absolute w-20 h-20 rounded-full bg-white/[0.03] backdrop-blur-[2px] border border-white/10 shadow-inner"></div>
           </div>
 
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-yellow-500/10 border border-yellow-500/20 text-yellow-400 text-sm font-semibold tracking-wide">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brandRed-500/10 border border-brandRed-500/20 text-brandRed-400 text-sm font-semibold tracking-wide">
             <Sparkles className="w-4 h-4" /> Next-Generation Conversation
           </div>
           
           <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-[1.15]">
             Experience the Future of{' '}
-            <span className="bg-clip-text text-transparent bg-gradient-to-r from-yellow-300 via-yellow-400 to-amber-500">
+            <span className="bg-clip-text text-transparent bg-gradient-to-r from-white via-brandRed-400 to-brandRed-500">
               AI Assistance
             </span>
           </h1>
@@ -98,10 +98,10 @@ const LandingPage = () => {
           </p>
 
           <div className="pt-8 flex flex-col sm:flex-row items-center justify-center gap-5">
-            <div className="btn-glass-gold-wrapper">
+            <div className="btn-glass-red-wrapper">
               <button
                 onClick={handleStartChat}
-                className="btn-glass-gold w-full sm:w-auto"
+                className="btn-glass-red w-full sm:w-auto"
               >
                 Start Chatting Now <ArrowRight className="w-5 h-5" />
               </button>
@@ -117,8 +117,8 @@ const LandingPage = () => {
 
         {/* Feature Highlights Grid */}
         <section id="features" className="mt-24 w-full grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="p-8 rounded-3xl flex flex-col gap-4 bg-[#090c14]/60 border border-slate-900 hover:border-yellow-500/20 hover:scale-[1.02] transition-all duration-200 shadow-lg">
-            <div className="w-12 h-12 rounded-2xl bg-yellow-500/10 border border-yellow-500/20 flex items-center justify-center text-yellow-500">
+          <div className="p-8 rounded-3xl flex flex-col gap-4 bg-[#090c14]/60 border border-slate-900 hover:border-brandRed-500/20 hover:scale-[1.02] transition-all duration-200 shadow-lg">
+            <div className="w-12 h-12 rounded-2xl bg-brandRed-500/10 border border-brandRed-500/20 flex items-center justify-center text-brandRed-500">
               <FileText className="w-6 h-6" />
             </div>
             <h3 className="text-lg font-bold text-white">Multimodal File Upload</h3>
@@ -127,8 +127,8 @@ const LandingPage = () => {
             </p>
           </div>
 
-          <div className="p-8 rounded-3xl flex flex-col gap-4 bg-[#090c14]/60 border border-slate-900 hover:border-yellow-500/20 hover:scale-[1.02] transition-all duration-200 shadow-lg">
-            <div className="w-12 h-12 rounded-2xl bg-yellow-500/10 border border-yellow-500/20 flex items-center justify-center text-yellow-500">
+          <div className="p-8 rounded-3xl flex flex-col gap-4 bg-[#090c14]/60 border border-slate-900 hover:border-brandRed-500/20 hover:scale-[1.02] transition-all duration-200 shadow-lg">
+            <div className="w-12 h-12 rounded-2xl bg-brandRed-500/10 border border-brandRed-500/20 flex items-center justify-center text-brandRed-500">
               <Mic className="w-6 h-6" />
             </div>
             <h3 className="text-lg font-bold text-white">Voice Input & Output</h3>
@@ -137,8 +137,8 @@ const LandingPage = () => {
             </p>
           </div>
 
-          <div className="p-8 rounded-3xl flex flex-col gap-4 bg-[#090c14]/60 border border-slate-900 hover:border-yellow-500/20 hover:scale-[1.02] transition-all duration-200 shadow-lg">
-            <div className="w-12 h-12 rounded-2xl bg-yellow-500/10 border border-yellow-500/20 flex items-center justify-center text-yellow-500">
+          <div className="p-8 rounded-3xl flex flex-col gap-4 bg-[#090c14]/60 border border-slate-900 hover:border-brandRed-500/20 hover:scale-[1.02] transition-all duration-200 shadow-lg">
+            <div className="w-12 h-12 rounded-2xl bg-brandRed-500/10 border border-brandRed-500/20 flex items-center justify-center text-brandRed-500">
               <Image className="w-6 h-6" />
             </div>
             <h3 className="text-lg font-bold text-white">AI Image Generation</h3>
@@ -150,7 +150,7 @@ const LandingPage = () => {
 
         {/* Security / Production Grid */}
         <section className="mt-6 w-full grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="p-8 rounded-3xl flex items-start gap-5 bg-[#090c14]/60 border border-slate-900 hover:border-yellow-500/20 transition-all duration-200 shadow-lg">
+          <div className="p-8 rounded-3xl flex items-start gap-5 bg-[#090c14]/60 border border-slate-900 hover:border-brandRed-500/20 transition-all duration-200 shadow-lg">
             <div className="p-3.5 bg-rose-500/10 border border-rose-500/20 text-rose-400 rounded-2xl shrink-0">
               <Shield className="w-6 h-6" />
             </div>
@@ -162,7 +162,7 @@ const LandingPage = () => {
             </div>
           </div>
           
-          <div className="p-8 rounded-3xl flex items-start gap-5 bg-[#090c14]/60 border border-slate-900 hover:border-yellow-500/20 transition-all duration-200 shadow-lg">
+          <div className="p-8 rounded-3xl flex items-start gap-5 bg-[#090c14]/60 border border-slate-900 hover:border-brandRed-500/20 transition-all duration-200 shadow-lg">
             <div className="p-3.5 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-2xl shrink-0">
               <History className="w-6 h-6" />
             </div>

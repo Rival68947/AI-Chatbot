@@ -24,8 +24,8 @@ const ChatPage = () => {
     return (
       <div className="h-screen w-screen flex flex-col items-center justify-center futuristic-grid">
         <div className="relative flex items-center justify-center">
-          <div className="w-16 h-16 border-4 border-yellow-500/20 border-t-yellow-500 rounded-full animate-spin"></div>
-          <div className="absolute w-8 h-8 bg-gradient-to-br from-yellow-400 via-amber-500 to-yellow-600 rounded-full animate-pulse glow-gold"></div>
+          <div className="w-16 h-16 border-4 border-brandRed-500/20 border-t-brandRed-500 rounded-full animate-spin"></div>
+          <div className="absolute w-8 h-8 bg-gradient-to-br from-brandRed-400 via-rose-500 to-brandRed-600 rounded-full animate-pulse glow-red"></div>
         </div>
         <p className="mt-4 text-slate-500 font-semibold text-sm">Synchronizing Secure Session...</p>
       </div>

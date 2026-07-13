@@ -10,30 +10,30 @@ export default {
       colors: {
         chatBg: {
           light: '#F8FAFC',
-          dark: '#06080e'
+          dark: '#060202'
         },
         chatPanel: {
           light: '#FFFFFF',
-          dark: '#0b0e17'
+          dark: '#0d0708'
         },
-        gold: {
-          DEFAULT: '#eab308',
-          50: '#fefce8',
-          100: '#fef9c3',
-          200: '#fef08a',
-          300: '#fde047',
-          400: '#facc15',
-          500: '#eab308',
-          600: '#ca8a04',
-          700: '#a16207',
-          800: '#854d0e',
-          900: '#713f12',
-          950: '#422006'
+        brandRed: {
+          DEFAULT: '#E53E3E',
+          50: '#FFF5F5',
+          100: '#FED7D7',
+          200: '#FEB2B2',
+          300: '#FC8181',
+          400: '#F56565',
+          500: '#E53E3E',
+          600: '#C53030',
+          700: '#9B2C2C',
+          800: '#742A2A',
+          900: '#5A2020',
+          950: '#3F1414'
         },
         chatBubble: {
           user: {
-            light: '#6366F1', // Indigo
-            dark: '#4F46E5'
+            light: '#E53E3E', // Red-500
+            dark: '#C53030'  // Red-600
           },
           ai: {
             light: '#F1F5F9',

@@ -91,7 +91,7 @@ const MessageItem = ({ message, onSpeak }) => {
       {/* Avatar Icons */}
       <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 shadow-sm ${
         isAI
-          ? 'bg-indigo-150 text-indigo-600 dark:bg-indigo-900/60 dark:text-indigo-400'
+          ? 'bg-brandRed-500/10 text-brandRed-500 dark:bg-brandRed-900/40 dark:text-brandRed-400'
           : 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
       }`}>
         {isAI ? <Sparkles className="w-5 h-5" /> : <User className="w-5 h-5" />}
@@ -102,7 +102,7 @@ const MessageItem = ({ message, onSpeak }) => {
         
         {/* Render Attached Files if present */}
         {message.fileName && (
-          <div className="inline-flex items-center gap-2 px-3.5 py-2 bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-100 dark:border-indigo-900/20 rounded-2xl text-xs text-indigo-600 dark:text-indigo-400">
+          <div className="inline-flex items-center gap-2 px-3.5 py-2 bg-brandRed-500/5 dark:bg-brandRed-950/20 border border-brandRed-500/10 dark:border-brandRed-900/20 rounded-2xl text-xs text-brandRed-500 dark:text-brandRed-400">
             <FileText className="w-4 h-4 shrink-0" />
             <span className="font-semibold truncate max-w-xs">{message.fileName}</span>
             <span className="text-[10px] text-slate-400 uppercase font-bold shrink-0">{message.fileType.split('/')[1] || 'doc'}</span>
@@ -111,7 +111,7 @@ const MessageItem = ({ message, onSpeak }) => {
                 href={message.fileUrl} 
                 target="_blank" 
                 rel="noreferrer"
-                className="ml-2 hover:underline font-bold text-indigo-800 dark:text-indigo-300"
+                className="ml-2 hover:underline font-bold text-brandRed-500 dark:text-brandRed-400"
               >
                 View
               </a>

@@ -212,9 +212,9 @@ const ChatWindow = ({ toggleSidebar, sidebarOpen }) => {
       <form onSubmit={handleSend} className={`w-full max-w-3xl mx-auto ${isCenter ? 'px-0' : 'px-4'} space-y-3`}>
         {/* File Attachment preview */}
         {selectedFile && (
-          <div className="flex items-center justify-between p-3 bg-yellow-950/20 border border-yellow-500/20 rounded-2xl text-xs text-yellow-500">
+          <div className="flex items-center justify-between p-3 bg-brandRed-950/20 border border-brandRed-500/20 rounded-2xl text-xs text-brandRed-500">
             <div className="flex items-center gap-2">
-              <FileText className="w-4 h-4 text-yellow-500" />
+              <FileText className="w-4 h-4 text-brandRed-500" />
               <span className="font-semibold truncate max-w-sm">{selectedFile.name}</span>
               <span className="text-[10px] text-slate-500">({(selectedFile.size / 1024 / 1024).toFixed(2)} MB)</span>
             </div>
@@ -239,12 +239,12 @@ const ChatWindow = ({ toggleSidebar, sidebarOpen }) => {
             accept=".pdf,.png,.jpg,.jpeg,.gif,.webp,.txt,.md"
           />
 
-          <div className="flex-grow flex items-center gap-3 w-full bg-[#090c14]/80 border border-slate-850 focus-within:border-yellow-500/30 rounded-full px-4 py-2.5 transition-all duration-200 shadow-inner">
+          <div className="flex-grow flex items-center gap-3 w-full bg-[#090c14]/80 border border-slate-850 focus-within:border-brandRed-500/30 rounded-full px-4 py-2.5 transition-all duration-200 shadow-inner">
             {/* Paperclip */}
             <button
               type="button"
               onClick={triggerFileDialog}
-              className="p-2 bg-slate-900/60 hover:bg-slate-900 text-slate-400 hover:text-yellow-500 rounded-full transition-colors cursor-pointer shrink-0"
+              className="p-2 bg-slate-900/60 hover:bg-slate-900 text-slate-400 hover:text-brandRed-500 rounded-full transition-colors cursor-pointer shrink-0"
               title="Attach File (PDF, text, images)"
             >
               <Paperclip className="w-4 h-4" />
@@ -280,7 +280,7 @@ const ChatWindow = ({ toggleSidebar, sidebarOpen }) => {
                 className={`p-1.5 rounded-lg transition-colors cursor-pointer shrink-0 ${
                   isListening
                     ? 'bg-rose-500 text-white hover:bg-rose-600 animate-pulse'
-                    : 'text-slate-500 hover:text-yellow-500'
+                    : 'text-slate-500 hover:text-brandRed-500'
                 }`}
                 title={isListening ? "Listening... click to stop" : "Speak message"}
               >
@@ -294,8 +294,8 @@ const ChatWindow = ({ toggleSidebar, sidebarOpen }) => {
               onClick={() => setImageGenMode(!imageGenMode)}
               className={`p-1.5 rounded-lg transition-colors cursor-pointer shrink-0 ${
                 imageGenMode
-                  ? 'text-yellow-500 bg-yellow-500/10'
-                  : 'text-slate-500 hover:text-yellow-500'
+                  ? 'text-brandRed-500 bg-brandRed-500/10'
+                  : 'text-slate-500 hover:text-brandRed-500'
               }`}
               title="Generate Image instead"
             >
@@ -306,9 +306,9 @@ const ChatWindow = ({ toggleSidebar, sidebarOpen }) => {
             <button
               type="submit"
               disabled={(!input.trim() && !selectedFile) || sending}
-              className="w-8 h-8 rounded-full bg-yellow-500 disabled:bg-yellow-500/40 text-slate-950 flex items-center justify-center hover:scale-105 active:scale-100 transition-all cursor-pointer font-bold shrink-0 shadow-md shadow-yellow-500/10"
+              className="w-8 h-8 rounded-full bg-brandRed-500 disabled:bg-brandRed-500/40 text-white flex items-center justify-center hover:scale-105 active:scale-100 transition-all cursor-pointer font-bold shrink-0 shadow-md shadow-brandRed-500/10"
             >
-              <Send className="w-4 h-4 text-slate-950" />
+              <Send className="w-4 h-4 text-white" />
             </button>
           </div>
         </div>
@@ -326,9 +326,9 @@ const ChatWindow = ({ toggleSidebar, sidebarOpen }) => {
     >
       {/* DRAG & DROP OVERLAY DROPZONE */}
       {isDragActive && (
-        <div className="absolute inset-4 rounded-3xl border-3 border-dashed border-yellow-500/30 bg-yellow-500/5 backdrop-blur-md z-50 flex flex-col items-center justify-center pointer-events-none transition-all">
+        <div className="absolute inset-4 rounded-3xl border-3 border-dashed border-brandRed-500/30 bg-brandRed-500/5 backdrop-blur-md z-50 flex flex-col items-center justify-center pointer-events-none transition-all">
           <div className="p-5 bg-slate-950 border border-slate-800 rounded-3xl shadow-xl flex flex-col items-center gap-3">
-            <Paperclip className="w-10 h-10 text-yellow-500 animate-bounce" />
+            <Paperclip className="w-10 h-10 text-brandRed-500 animate-bounce" />
             <h3 className="text-lg font-bold text-white">Drop to Attach File</h3>
             <p className="text-xs text-slate-500 max-w-[200px] text-center">Supports PDF documents, plain Text, or PNG/JPG Images.</p>
           </div>
@@ -350,7 +350,7 @@ const ChatWindow = ({ toggleSidebar, sidebarOpen }) => {
             <div className="flex flex-col overflow-hidden">
               <div className="flex items-center gap-2">
                 <h1 className="text-sm font-bold text-white truncate">{currentConversation.title}</h1>
-                {currentConversation.isPinned && <Pin className="w-3.5 h-3.5 text-yellow-500 fill-yellow-500 shrink-0" />}
+                {currentConversation.isPinned && <Pin className="w-3.5 h-3.5 text-brandRed-500 fill-brandRed-500 shrink-0" />}
               </div>
               <span className="text-[10px] font-semibold text-slate-500 mt-0.5">
                 Category: {currentConversation.category}
@@ -358,7 +358,7 @@ const ChatWindow = ({ toggleSidebar, sidebarOpen }) => {
             </div>
           ) : (
             <div className="flex items-center gap-2">
-              <div className="w-5 h-5 bg-yellow-500 rounded flex items-center justify-center text-slate-950 font-bold select-none text-[10px]">BH</div>
+              <div className="w-5 h-5 bg-brandRed-500 rounded flex items-center justify-center text-white font-bold select-none text-[10px]">BH</div>
               <h1 className="text-xs font-bold text-white tracking-wider uppercase">BuildHub</h1>
             </div>
           )}
@@ -372,12 +372,12 @@ const ChatWindow = ({ toggleSidebar, sidebarOpen }) => {
                 <button className="flex items-center gap-1 px-3 py-1.5 bg-slate-900 hover:bg-slate-800 rounded-xl text-[10px] font-bold text-slate-400 transition-colors">
                   <span>Category</span> <ChevronDown className="w-3 h-3" />
                 </button>
-                <div className="absolute right-0 top-full mt-1.5 hidden group-hover/cat:block bg-[#0b0e17] border border-slate-800 rounded-2xl shadow-xl py-1.5 min-w-[120px] z-50">
+                <div className="absolute right-0 top-full mt-1.5 hidden group-hover/cat:block bg-[#0d0708] border border-slate-800 rounded-2xl shadow-xl py-1.5 min-w-[120px] z-50">
                   {categories.map(cat => (
                     <button
                       key={cat}
                       onClick={() => updateConversation(currentConversation._id, { category: cat })}
-                      className="w-full text-left px-4 py-1.5 hover:bg-slate-900 text-xs font-semibold text-slate-400 hover:text-yellow-400 transition-all"
+                      className="w-full text-left px-4 py-1.5 hover:bg-slate-900 text-xs font-semibold text-slate-400 hover:text-brandRed-400 transition-all"
                     >
                       {cat}
                     </button>
@@ -389,26 +389,26 @@ const ChatWindow = ({ toggleSidebar, sidebarOpen }) => {
               <button
                 onClick={() => updateConversation(currentConversation._id, { isFavorite: !currentConversation.isFavorite })}
                 className={`p-2 rounded-xl hover:bg-slate-900 transition-all ${
-                  currentConversation.isFavorite ? 'text-yellow-400' : 'text-slate-500 hover:text-slate-200'
+                  currentConversation.isFavorite ? 'text-brandRed-400' : 'text-slate-500 hover:text-slate-200'
                 }`}
               >
-                <Star className={`w-4 h-4 ${currentConversation.isFavorite ? 'fill-yellow-400' : ''}`} />
+                <Star className={`w-4 h-4 ${currentConversation.isFavorite ? 'fill-brandRed-400' : ''}`} />
               </button>
 
               {/* Pin Toggle */}
               <button
                 onClick={() => updateConversation(currentConversation._id, { isPinned: !currentConversation.isPinned })}
                 className={`p-2 rounded-xl hover:bg-slate-900 transition-all ${
-                  currentConversation.isPinned ? 'text-yellow-500' : 'text-slate-500 hover:text-slate-200'
+                  currentConversation.isPinned ? 'text-brandRed-500' : 'text-slate-500 hover:text-slate-200'
                 }`}
               >
-                <Pin className={`w-4 h-4 ${currentConversation.isPinned ? 'fill-yellow-500' : ''}`} />
+                <Pin className={`w-4 h-4 ${currentConversation.isPinned ? 'fill-brandRed-500' : ''}`} />
               </button>
             </div>
           )}
 
           {/* User Profile Avatar Circle */}
-          <div className="w-8 h-8 rounded-full bg-yellow-500/20 text-yellow-500 border border-yellow-500/40 flex items-center justify-center font-bold text-xs shadow-md select-none">
+          <div className="w-8 h-8 rounded-full bg-brandRed-500/20 text-brandRed-500 border border-brandRed-500/40 flex items-center justify-center font-bold text-xs shadow-md select-none">
             {user?.name ? user.name[0].toUpperCase() : 'A'}
           </div>
         </div>
@@ -429,29 +429,29 @@ const ChatWindow = ({ toggleSidebar, sidebarOpen }) => {
         
         {loading && messages.length === 0 ? (
           <div className="h-full w-full flex items-center justify-center flex-col gap-3">
-            <div className="w-10 h-10 border-3 border-yellow-500/20 border-t-yellow-500 rounded-full animate-spin"></div>
+            <div className="w-10 h-10 border-3 border-brandRed-500/20 border-t-brandRed-500 rounded-full animate-spin"></div>
             <p className="text-xs text-slate-500">Loading conversation history...</p>
           </div>
         ) : messages.length === 0 ? (
           /* Blank state welcome prompt screen styled exactly like the screenshot */
           <div className="h-full flex flex-col justify-center items-center select-none py-12 max-w-4xl mx-auto w-full">
             
-            {/* Swirling glowing gold orb */}
+            {/* Swirling glowing red core */}
             <div className="relative w-44 h-44 flex items-center justify-center animate-float mb-6 shrink-0">
               {/* Layer 1: Wide soft ambient aura */}
-              <div className="absolute w-40 h-40 rounded-full bg-gradient-to-tr from-yellow-500 via-amber-500 to-yellow-600 blur-3xl opacity-20 animate-pulse-slow"></div>
+              <div className="absolute w-40 h-40 rounded-full bg-gradient-to-tr from-brandRed-500 via-rose-500 to-brandRed-600 blur-3xl opacity-20 animate-pulse-slow"></div>
               {/* Layer 2: Spinning energy ring */}
-              <div className="absolute w-32 h-32 rounded-full border border-yellow-500/10 bg-gradient-to-tr from-yellow-500/5 to-transparent animate-spin-slow"></div>
-              {/* Layer 3: The main golden sphere — uses orb-sphere class for morph+glow */}
-              <div className="absolute w-24 h-24 bg-gradient-to-br from-yellow-300 via-amber-500 to-yellow-600 orb-sphere opacity-80"></div>
-              {/* Layer 4: Inner specular highlight (top-left light catch) */}
+              <div className="absolute w-32 h-32 rounded-full border border-brandRed-500/10 bg-gradient-to-tr from-brandRed-500/5 to-transparent animate-spin-slow"></div>
+              {/* Layer 3: The main core sphere — uses orb-sphere class for morph+glow */}
+              <div className="absolute w-24 h-24 bg-gradient-to-br from-white via-brandRed-500 to-brandRed-600 orb-sphere opacity-85"></div>
+              {/* Layer 4: Inner specular highlight */}
               <div className="absolute w-24 h-24 rounded-full bg-gradient-to-br from-white/20 via-transparent to-transparent opacity-60 pointer-events-none"></div>
               {/* Layer 5: Glass overlay for depth */}
               <div className="absolute w-24 h-24 rounded-full bg-white/[0.03] backdrop-blur-[2px] border border-white/10 shadow-inner"></div>
             </div>
 
             <div className="space-y-2 text-center mb-8 shrink-0">
-              <h2 className="text-3xl font-extrabold tracking-tight bg-gradient-to-r from-yellow-100 via-yellow-400 to-amber-500 bg-clip-text text-transparent">
+              <h2 className="text-3xl font-extrabold tracking-tight bg-gradient-to-r from-white via-brandRed-400 to-brandRed-500 bg-clip-text text-transparent">
                 Welcome back {user?.name ? user.name.split(' ')[0] : 'Alex'}!
               </h2>
               <p className="text-slate-400 text-xs tracking-wide">
@@ -469,9 +469,9 @@ const ChatWindow = ({ toggleSidebar, sidebarOpen }) => {
               <button
                 type="button"
                 onClick={() => setInput("Search for suppliers who provide the best prices for drawing projects.")}
-                className="p-4 text-left border border-slate-900 bg-[#090c14]/40 hover:bg-[#0b0e17]/80 rounded-2xl transition-all duration-200 cursor-pointer group flex items-start gap-3 hover:border-yellow-500/20 shadow-lg"
+                className="p-4 text-left border border-slate-900 bg-[#090c14]/40 hover:bg-[#0b0e17]/80 rounded-2xl transition-all duration-200 cursor-pointer group flex items-start gap-3 hover:border-brandRed-500/20 shadow-lg"
               >
-                <div className="p-2 bg-yellow-500/10 text-yellow-500 rounded-xl group-hover:bg-yellow-500 group-hover:text-slate-950 transition-colors shrink-0">
+                <div className="p-2 bg-brandRed-500/10 text-brandRed-500 rounded-xl group-hover:bg-brandRed-500 group-hover:text-white transition-colors shrink-0">
                   <Truck className="w-4 h-4" />
                 </div>
                 <div>
@@ -483,9 +483,9 @@ const ChatWindow = ({ toggleSidebar, sidebarOpen }) => {
               <button
                 type="button"
                 onClick={() => setInput("Select the best materials based on standard building regulations.")}
-                className="p-4 text-left border border-slate-900 bg-[#090c14]/40 hover:bg-[#0b0e17]/80 rounded-2xl transition-all duration-200 cursor-pointer group flex items-start gap-3 hover:border-yellow-500/20 shadow-lg"
+                className="p-4 text-left border border-slate-900 bg-[#090c14]/40 hover:bg-[#0b0e17]/80 rounded-2xl transition-all duration-200 cursor-pointer group flex items-start gap-3 hover:border-brandRed-500/20 shadow-lg"
               >
-                <div className="p-2 bg-yellow-500/10 text-yellow-500 rounded-xl group-hover:bg-yellow-500 group-hover:text-slate-950 transition-colors shrink-0">
+                <div className="p-2 bg-brandRed-500/10 text-brandRed-500 rounded-xl group-hover:bg-brandRed-500 group-hover:text-white transition-colors shrink-0">
                   <Layers className="w-4 h-4" />
                 </div>
                 <div>
@@ -497,9 +497,9 @@ const ChatWindow = ({ toggleSidebar, sidebarOpen }) => {
               <button
                 type="button"
                 onClick={() => setInput("Calculate the estimated cost for building and materials.")}
-                className="p-4 text-left border border-slate-900 bg-[#090c14]/40 hover:bg-[#0b0e17]/80 rounded-2xl transition-all duration-200 cursor-pointer group flex items-start gap-3 hover:border-yellow-500/20 shadow-lg"
+                className="p-4 text-left border border-slate-900 bg-[#090c14]/40 hover:bg-[#0b0e17]/80 rounded-2xl transition-all duration-200 cursor-pointer group flex items-start gap-3 hover:border-brandRed-500/20 shadow-lg"
               >
-                <div className="p-2 bg-yellow-500/10 text-yellow-500 rounded-xl group-hover:bg-yellow-500 group-hover:text-slate-950 transition-colors shrink-0">
+                <div className="p-2 bg-brandRed-500/10 text-brandRed-500 rounded-xl group-hover:bg-brandRed-500 group-hover:text-white transition-colors shrink-0">
                   <Calculator className="w-4 h-4" />
                 </div>
                 <div>
@@ -521,13 +521,13 @@ const ChatWindow = ({ toggleSidebar, sidebarOpen }) => {
         {/* AI Typing Thinking Indicator */}
         {sending && messages.length > 0 && (
           <div className="flex gap-4 p-4 rounded-3xl bg-slate-900/40 border border-slate-900 w-fit mt-4">
-            <div className="w-8 h-8 rounded-lg bg-yellow-500/10 flex items-center justify-center text-yellow-500 shrink-0">
+            <div className="w-8 h-8 rounded-lg bg-brandRed-500/10 flex items-center justify-center text-brandRed-500 shrink-0">
               <Sparkles className="w-4 h-4 animate-spin-slow" />
             </div>
             <div className="flex items-center gap-1.5">
-              <div className="w-2 h-2 bg-yellow-500/60 rounded-full typing-dot" />
-              <div className="w-2 h-2 bg-yellow-500/60 rounded-full typing-dot" />
-              <div className="w-2 h-2 bg-yellow-500/60 rounded-full typing-dot" />
+              <div className="w-2 h-2 bg-brandRed-500/60 rounded-full typing-dot" />
+              <div className="w-2 h-2 bg-brandRed-500/60 rounded-full typing-dot" />
+              <div className="w-2 h-2 bg-brandRed-500/60 rounded-full typing-dot" />
             </div>
           </div>
         )}
