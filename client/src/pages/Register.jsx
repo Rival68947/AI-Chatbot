@@ -67,7 +67,7 @@ const Register = () => {
         </div>
 
         {/* Card Form */}
-        <div className="p-8 rounded-3xl bg-[#090c14]/80 border border-slate-900 shadow-2xl shadow-black/30 backdrop-blur-sm">
+        <div className="p-8 rounded-3xl floating-glass-panel shadow-2xl shadow-black/30">
           <form onSubmit={handleSubmit} className="space-y-5">
 
             {/* Error alerts */}

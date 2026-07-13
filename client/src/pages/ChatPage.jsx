@@ -35,11 +35,15 @@ const ChatPage = () => {
   if (!user) return null;
 
   return (
-    <div className="h-screen w-screen overflow-hidden flex bg-[#06080e]">
+    <div className="h-screen w-screen overflow-hidden flex bg-[#060202] p-4 md:p-6 gap-4 md:gap-6 relative">
       
+      {/* Background cyber grid */}
+      <div className="cyber-grid-overlay" />
+      <div className="scanner-line" style={{ animationDuration: '8s' }} />
+
       {/* Sidebar Panel - slide-in drawer on mobile, static on desktop */}
       <div
-        className={`fixed md:relative inset-y-0 left-0 w-80 shrink-0 z-40 transform transition-transform duration-300 ease-in-out md:translate-x-0 bg-[#05070c] border-r border-slate-900 ${
+        className={`fixed md:relative inset-y-0 md:inset-y-auto left-0 md:left-auto w-80 h-full shrink-0 z-40 transform transition-transform duration-300 ease-in-out md:translate-x-0 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >

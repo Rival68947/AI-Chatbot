@@ -2,7 +2,7 @@ import React, { useContext } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
 import { ThemeContext } from '../context/ThemeContext';
-import { Sparkles, History, Mic, Image, Moon, Sun, FileText, ArrowRight, Shield, Zap } from 'lucide-react';
+import { Sparkles, History, Mic, Image, Moon, Sun, FileText, ArrowRight, Shield, Zap, Terminal, Globe, Cpu } from 'lucide-react';
 
 const LandingPage = () => {
   const { user } = useContext(AuthContext);
@@ -18,167 +18,211 @@ const LandingPage = () => {
   };
 
   return (
-    <div className="min-h-screen futuristic-grid overflow-hidden flex flex-col font-sans text-white relative">
+    <div className="min-h-screen bg-[#060202] text-white flex flex-col font-sans relative overflow-hidden">
       
-      {/* Subtle red radial glow in corner */}
-      <div className="fixed top-0 right-0 w-[600px] h-[600px] bg-gradient-to-bl from-brandRed-500/[0.07] to-transparent rounded-full blur-3xl pointer-events-none" />
-      <div className="fixed bottom-0 left-0 w-[400px] h-[400px] bg-gradient-to-tr from-brandRed-500/[0.04] to-transparent rounded-full blur-3xl pointer-events-none" />
+      {/* Cyber Grid Overlay background */}
+      <div className="cyber-grid-overlay" />
+
+      {/* Futuristic scanner beam */}
+      <div className="scanner-line" />
+
+      {/* Corner glows */}
+      <div className="fixed top-0 right-0 w-[800px] h-[800px] bg-radial-gradient from-brandRed-500/[0.08] to-transparent rounded-full blur-3xl pointer-events-none" />
+      <div className="fixed bottom-0 left-0 w-[500px] h-[500px] bg-radial-gradient from-brandRed-600/[0.04] to-transparent rounded-full blur-3xl pointer-events-none" />
 
       {/* Header */}
-      <header className="w-full max-w-7xl mx-auto px-6 py-6 flex justify-between items-center z-10">
+      <header className="w-full max-w-7xl mx-auto px-6 py-6 flex justify-between items-center z-20">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 bg-brandRed-500 rounded-xl shadow-lg shadow-brandRed-500/20 flex items-center justify-center">
+          <div className="w-9 h-9 bg-brandRed-500 rounded-xl shadow-lg shadow-brandRed-500/25 flex items-center justify-center animate-pulse">
             <Zap className="w-5 h-5 text-white" />
           </div>
-          <span className="text-lg font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-brandRed-400">
-            BuildHub AI
-          </span>
+          <div className="flex flex-col">
+            <span className="text-lg font-black tracking-wider bg-clip-text text-transparent bg-gradient-to-r from-white to-brandRed-400">
+              BUILDHUB AI
+            </span>
+            <span className="text-[8px] font-bold text-slate-500 tracking-widest uppercase -mt-1">
+              SYSTEM PORTAL v2.5
+            </span>
+          </div>
         </div>
+
         <div className="flex items-center gap-4">
           <button
             onClick={toggleTheme}
-            className="p-2.5 rounded-xl border border-slate-800 text-slate-400 hover:text-brandRed-400 hover:border-brandRed-500/30 transition-all duration-200"
+            className="p-2.5 rounded-xl border border-slate-900 bg-slate-950/40 text-slate-400 hover:text-brandRed-400 hover:border-brandRed-500/30 transition-all duration-200"
             aria-label="Toggle Theme"
           >
-            {darkMode ? <Sun className="w-5 h-5 text-brandRed-400" /> : <Moon className="w-5 h-5" />}
+            {darkMode ? <Sun className="w-4 h-4 text-brandRed-400" /> : <Moon className="w-4 h-4" />}
           </button>
           
           {user ? (
             <Link
               to="/chat"
-              className="btn-glass-red btn-glass-red-sm text-sm"
+              className="btn-glass-red btn-glass-red-sm text-xs uppercase tracking-wider"
             >
-              Go to Chat
+              Start Session
             </Link>
           ) : (
             <>
               <Link
                 to="/login"
-                className="px-5 py-2.5 text-slate-400 hover:text-white font-semibold transition-colors text-sm"
+                className="px-4 py-2 text-slate-400 hover:text-white font-bold transition-colors text-xs uppercase tracking-wider"
               >
                 Log In
               </Link>
               <Link
                 to="/register"
-                className="btn-glass-red btn-glass-red-sm text-sm"
+                className="btn-glass-red btn-glass-red-sm text-xs uppercase tracking-wider"
               >
-                Sign Up
+                Initialize
               </Link>
             </>
           )}
         </div>
       </header>
 
-      {/* Main Hero Section */}
-      <main className="flex-grow flex flex-col justify-center items-center px-6 py-12 z-10 max-w-7xl mx-auto w-full">
-        <div className="text-center max-w-3xl space-y-6">
-
-          {/* Animated Fusion Core */}
-          <div className="relative w-36 h-36 mx-auto mb-4 flex items-center justify-center animate-float">
-            <div className="absolute w-32 h-32 rounded-full bg-gradient-to-tr from-brandRed-500 via-rose-500 to-brandRed-600 blur-3xl opacity-20 animate-pulse-slow"></div>
-            <div className="absolute w-24 h-24 rounded-full border border-brandRed-500/10 bg-gradient-to-tr from-brandRed-500/5 to-transparent animate-spin-slow"></div>
-            <div className="absolute w-20 h-20 bg-gradient-to-br from-white via-brandRed-500 to-brandRed-600 orb-sphere opacity-85"></div>
-            <div className="absolute w-20 h-20 rounded-full bg-gradient-to-br from-white/20 via-transparent to-transparent opacity-60 pointer-events-none"></div>
-            <div className="absolute w-20 h-20 rounded-full bg-white/[0.03] backdrop-blur-[2px] border border-white/10 shadow-inner"></div>
-          </div>
-
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brandRed-500/10 border border-brandRed-500/20 text-brandRed-400 text-sm font-semibold tracking-wide">
-            <Sparkles className="w-4 h-4" /> Next-Generation Conversation
-          </div>
+      {/* Main Content: Split Cinematic Workspace Layout */}
+      <main className="flex-grow flex items-center justify-center px-6 py-12 z-15 max-w-7xl mx-auto w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center w-full">
           
-          <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-[1.15]">
-            Experience the Future of{' '}
-            <span className="bg-clip-text text-transparent bg-gradient-to-r from-white via-brandRed-400 to-brandRed-500">
-              AI Assistance
-            </span>
-          </h1>
-          
-          <p className="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed">
-            A production-ready chatbot integrated with Google Gemini to handle documents, images, voice commands, and advanced code generation.
-          </p>
-
-          <div className="pt-8 flex flex-col sm:flex-row items-center justify-center gap-5">
-            <div className="btn-glass-red-wrapper">
-              <button
-                onClick={handleStartChat}
-                className="btn-glass-red w-full sm:w-auto"
-              >
-                Start Chatting Now <ArrowRight className="w-5 h-5" />
-              </button>
+          {/* Left Section (5 columns): Sci-fi glass console text panel */}
+          <div className="lg:col-span-5 space-y-8 text-left z-20">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brandRed-500/10 border border-brandRed-500/20 text-brandRed-400 text-xs font-bold tracking-wider uppercase">
+              <Terminal className="w-3.5 h-3.5" /> Core Status: Operational
             </div>
-            <a
-              href="#features"
-              className="w-full sm:w-auto px-8 py-4 rounded-full bg-white/[0.04] border border-slate-800 text-slate-300 font-semibold hover:bg-white/[0.08] hover:border-slate-700 transition-all duration-300 text-center backdrop-blur-sm"
-            >
-              Explore Features
-            </a>
+
+            <div className="space-y-4">
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tight leading-none text-white">
+                Next-Gen <br />
+                <span className="bg-clip-text text-transparent bg-gradient-to-r from-white via-brandRed-400 to-brandRed-600">
+                  Cognitive Interface
+                </span>
+              </h1>
+              <p className="text-slate-400 text-sm md:text-base max-w-lg leading-relaxed">
+                Connect your workflow to the Gemini-powered analytics engine. Secure, high-speed document processing, spatial audio commands, and visual synth.
+              </p>
+            </div>
+
+            {/* Micro-Dashboard list stats */}
+            <div className="p-5 rounded-2xl bg-[#0d0708]/60 border border-brandRed-500/15 max-w-md space-y-3.5 shadow-xl backdrop-blur-md">
+              <div className="flex items-center justify-between text-xs border-b border-slate-900 pb-2">
+                <span className="text-slate-500 font-bold tracking-wider uppercase">Feature</span>
+                <span className="text-slate-500 font-bold tracking-wider uppercase">Status</span>
+              </div>
+              <div className="flex items-center justify-between text-xs">
+                <span className="text-white flex items-center gap-2"><Globe className="w-3.5 h-3.5 text-brandRed-500" /> Multimodal Engine</span>
+                <span className="text-brandRed-400 font-bold">100% Active</span>
+              </div>
+              <div className="flex items-center justify-between text-xs">
+                <span className="text-white flex items-center gap-2"><Cpu className="w-3.5 h-3.5 text-brandRed-500" /> Voice Processing</span>
+                <span className="text-brandRed-400 font-bold">Online</span>
+              </div>
+              <div className="flex items-center justify-between text-xs">
+                <span className="text-white flex items-center gap-2"><Image className="w-3.5 h-3.5 text-brandRed-500" /> AI Image Synthesizer</span>
+                <span className="text-brandRed-400 font-bold">Stable</span>
+              </div>
+            </div>
+
+            <div className="pt-2 flex items-center gap-5">
+              <div className="btn-glass-red-wrapper">
+                <button
+                  onClick={handleStartChat}
+                  className="btn-glass-red uppercase tracking-widest text-xs"
+                >
+                  Access Terminal <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
           </div>
+
+          {/* Right Section (7 columns): Interactive Orbital Red Core Visual */}
+          <div className="lg:col-span-7 flex justify-center items-center relative w-full h-[400px] md:h-[500px]">
+            {/* Immersive portal background grid */}
+            <div className="absolute w-[360px] h-[360px] rounded-full border border-brandRed-500/10 bg-slate-950/40 backdrop-blur-sm flex items-center justify-center shadow-[inset_0_0_30px_rgba(229,62,62,0.05)]">
+              {/* Star dust rings */}
+              <div className="absolute w-[300px] h-[300px] rounded-full border border-dashed border-brandRed-500/5 animate-spin-slow"></div>
+              <div className="absolute w-[240px] h-[240px] rounded-full border border-dotted border-brandRed-500/10 animate-spin-slow" style={{ animationDirection: 'reverse' }}></div>
+            </div>
+
+            {/* Glowing red and white visual system core */}
+            <div className="relative w-44 h-44 flex items-center justify-center animate-float">
+              {/* Outer massive red cloud */}
+              <div className="absolute w-48 h-48 rounded-full bg-gradient-to-tr from-brandRed-500 via-rose-500 to-brandRed-600 blur-3xl opacity-20 animate-pulse-slow"></div>
+              
+              {/* Energy field border ring */}
+              <div className="absolute w-36 h-36 rounded-full border border-brandRed-500/20 bg-gradient-to-tr from-brandRed-500/5 to-transparent animate-spin-slow"></div>
+              
+              {/* Clockwise Orbit Particle 1 (White Star) */}
+              <div className="absolute animate-orbit-cw-1 w-2.5 h-2.5 rounded-full bg-white shadow-[0_0_12px_#fff]"></div>
+              
+              {/* Counter-Clockwise Orbit Particle 2 (Red Dust) */}
+              <div className="absolute animate-orbit-ccw-1 w-2 h-2 rounded-full bg-brandRed-400 shadow-[0_0_8px_#ef4444]"></div>
+
+              {/* Clockwise Orbit Particle 3 (Deep Crimson Node) */}
+              <div className="absolute animate-orbit-cw-2 w-3.5 h-3.5 rounded-full bg-brandRed-600 shadow-[0_0_15px_#e53e3e]"></div>
+
+              {/* The Core fusion sphere */}
+              <div className="absolute w-24 h-24 bg-gradient-to-br from-white via-brandRed-500 to-brandRed-600 orb-sphere opacity-90 shadow-2xl"></div>
+              
+              {/* Core gloss overlay */}
+              <div className="absolute w-24 h-24 rounded-full bg-gradient-to-br from-white/30 via-transparent to-transparent opacity-60 pointer-events-none"></div>
+              <div className="absolute w-24 h-24 rounded-full bg-white/[0.04] backdrop-blur-[1px] border border-white/10 shadow-inner"></div>
+            </div>
+
+            {/* Sci-fi scanner targets around the core */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 border border-brandRed-500/5 rounded-full pointer-events-none animate-ping" style={{ animationDuration: '6s' }} />
+            
+            {/* Micro-dashboard panels floating in absolute space */}
+            <div className="absolute top-8 left-12 p-3 rounded-xl bg-slate-950/60 border border-slate-900 text-[9px] font-mono tracking-widest text-slate-500 hidden md:block">
+              SYS.TEMP: 38.2°C <br />
+              SYS.FREQ: 4.88 GHz
+            </div>
+
+            <div className="absolute bottom-8 right-12 p-3 rounded-xl bg-slate-950/60 border border-slate-900 text-[9px] font-mono tracking-widest text-slate-500 hidden md:block text-right">
+              LATENCY: 14ms <br />
+              DATALINK: CONNECTED
+            </div>
+          </div>
+
         </div>
-
-        {/* Feature Highlights Grid */}
-        <section id="features" className="mt-24 w-full grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="p-8 rounded-3xl flex flex-col gap-4 bg-[#090c14]/60 border border-slate-900 hover:border-brandRed-500/20 hover:scale-[1.02] transition-all duration-200 shadow-lg">
-            <div className="w-12 h-12 rounded-2xl bg-brandRed-500/10 border border-brandRed-500/20 flex items-center justify-center text-brandRed-500">
-              <FileText className="w-6 h-6" />
-            </div>
-            <h3 className="text-lg font-bold text-white">Multimodal File Upload</h3>
-            <p className="text-slate-400 text-sm leading-relaxed">
-              Upload PDFs, images, or code documents directly. The assistant parses content to answer detailed questions.
-            </p>
-          </div>
-
-          <div className="p-8 rounded-3xl flex flex-col gap-4 bg-[#090c14]/60 border border-slate-900 hover:border-brandRed-500/20 hover:scale-[1.02] transition-all duration-200 shadow-lg">
-            <div className="w-12 h-12 rounded-2xl bg-brandRed-500/10 border border-brandRed-500/20 flex items-center justify-center text-brandRed-500">
-              <Mic className="w-6 h-6" />
-            </div>
-            <h3 className="text-lg font-bold text-white">Voice Input & Output</h3>
-            <p className="text-slate-400 text-sm leading-relaxed">
-              Talk to the AI with high-precision voice recognition, and hear responses read aloud with text-to-speech.
-            </p>
-          </div>
-
-          <div className="p-8 rounded-3xl flex flex-col gap-4 bg-[#090c14]/60 border border-slate-900 hover:border-brandRed-500/20 hover:scale-[1.02] transition-all duration-200 shadow-lg">
-            <div className="w-12 h-12 rounded-2xl bg-brandRed-500/10 border border-brandRed-500/20 flex items-center justify-center text-brandRed-500">
-              <Image className="w-6 h-6" />
-            </div>
-            <h3 className="text-lg font-bold text-white">AI Image Generation</h3>
-            <p className="text-slate-400 text-sm leading-relaxed">
-              Create visuals on the fly. Simply request an image, and Stable Diffusion will render it instantly in the conversation.
-            </p>
-          </div>
-        </section>
-
-        {/* Security / Production Grid */}
-        <section className="mt-6 w-full grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="p-8 rounded-3xl flex items-start gap-5 bg-[#090c14]/60 border border-slate-900 hover:border-brandRed-500/20 transition-all duration-200 shadow-lg">
-            <div className="p-3.5 bg-rose-500/10 border border-rose-500/20 text-rose-400 rounded-2xl shrink-0">
-              <Shield className="w-6 h-6" />
-            </div>
-            <div className="space-y-1">
-              <h4 className="text-base font-bold text-white">Security-First Architecture</h4>
-              <p className="text-slate-400 text-sm leading-relaxed">
-                Secured via Helmet, JWT Session authorization, bcrypt hashing, CORS blockers, and Winston/Morgan request logging.
-              </p>
-            </div>
-          </div>
-          
-          <div className="p-8 rounded-3xl flex items-start gap-5 bg-[#090c14]/60 border border-slate-900 hover:border-brandRed-500/20 transition-all duration-200 shadow-lg">
-            <div className="p-3.5 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-2xl shrink-0">
-              <History className="w-6 h-6" />
-            </div>
-            <div className="space-y-1">
-              <h4 className="text-base font-bold text-white">Persistent Chat History</h4>
-              <p className="text-slate-400 text-sm leading-relaxed">
-                Save chats, customize categories, pin important prompts, export conversations as Markdown, Text, or PDF, and view performance graphs.
-              </p>
-            </div>
-          </div>
-        </section>
       </main>
 
+      {/* Feature Section Cards */}
+      <section className="max-w-7xl mx-auto w-full px-6 pb-20 grid grid-cols-1 md:grid-cols-3 gap-6 z-10">
+        <div className="p-6 rounded-2xl bg-[#0d0708]/40 border border-slate-900 hover:border-brandRed-500/25 hover:scale-[1.02] transition-all duration-300 shadow-lg backdrop-blur-sm">
+          <div className="w-10 h-10 rounded-xl bg-brandRed-500/10 border border-brandRed-500/20 flex items-center justify-center text-brandRed-500 mb-4">
+            <FileText className="w-5 h-5" />
+          </div>
+          <h3 className="text-sm font-bold text-white uppercase tracking-wider mb-2">Multimodal Uploads</h3>
+          <p className="text-slate-500 text-xs leading-relaxed font-medium">
+            Upload PDFs, image structures, or system logs. The AI reads content and answers contextual queries.
+          </p>
+        </div>
+
+        <div className="p-6 rounded-2xl bg-[#0d0708]/40 border border-slate-900 hover:border-brandRed-500/25 hover:scale-[1.02] transition-all duration-300 shadow-lg backdrop-blur-sm">
+          <div className="w-10 h-10 rounded-xl bg-brandRed-500/10 border border-brandRed-500/20 flex items-center justify-center text-brandRed-500 mb-4">
+            <Mic className="w-5 h-5" />
+          </div>
+          <h3 className="text-sm font-bold text-white uppercase tracking-wider mb-2">Aural Sync</h3>
+          <p className="text-slate-500 text-xs leading-relaxed font-medium">
+            High-precision voice recognition captures spoken queries, responding with high-quality synthesized speech.
+          </p>
+        </div>
+
+        <div className="p-6 rounded-2xl bg-[#0d0708]/40 border border-slate-900 hover:border-brandRed-500/25 hover:scale-[1.02] transition-all duration-300 shadow-lg backdrop-blur-sm">
+          <div className="w-10 h-10 rounded-xl bg-brandRed-500/10 border border-brandRed-500/20 flex items-center justify-center text-brandRed-500 mb-4">
+            <Shield className="w-5 h-5" />
+          </div>
+          <h3 className="text-sm font-bold text-white uppercase tracking-wider mb-2">System Security</h3>
+          <p className="text-slate-500 text-xs leading-relaxed font-medium">
+            Equipped with session JWT authorization, encryption layers, request helmet, and structured CORS blockers.
+          </p>
+        </div>
+      </section>
+
       {/* Footer */}
-      <footer className="w-full text-center py-8 text-xs text-slate-600 z-10 border-t border-slate-900/50 mt-12 bg-slate-950/20">
-        &copy; {new Date().getFullYear()} BuildHub AI. All rights reserved. Built with React and Gemini.
+      <footer className="w-full text-center py-6 text-[10px] font-bold tracking-widest text-slate-700 z-10 border-t border-slate-900 bg-slate-950/40 uppercase mt-auto">
+        &copy; {new Date().getFullYear()} BuildHub AI // Security authorization required. React & Gemini Engine.
       </footer>
     </div>
   );

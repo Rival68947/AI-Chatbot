@@ -318,7 +318,7 @@ const ChatWindow = ({ toggleSidebar, sidebarOpen }) => {
 
   return (
     <div 
-      className="flex-grow h-full flex flex-col futuristic-grid text-slate-200 relative"
+      className="flex-grow h-full flex flex-col floating-glass-panel text-slate-200 relative rounded-3xl border border-brandRed-500/10 overflow-hidden"
       onDragEnter={handleDrag}
       onDragOver={handleDrag}
       onDragLeave={handleDrag}

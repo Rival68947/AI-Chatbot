@@ -84,7 +84,7 @@ const Sidebar = ({ closeSidebar }) => {
   const chatGroups = groupChatsByDate(conversations);
 
   return (
-    <div className="h-full flex flex-col bg-[#05070c] text-slate-300 font-sans select-none border-r border-slate-900">
+    <div className="h-full flex flex-col floating-glass-panel text-slate-300 font-sans select-none rounded-3xl border border-brandRed-500/10">
       
       {/* Top Header Section - Controls */}
       <div className="p-4 flex items-center justify-between border-b border-slate-900/60">
