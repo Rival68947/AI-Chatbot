@@ -1,20 +1,15 @@
-import React, { useContext } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { AuthContext } from '../context/AuthContext';
+import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { ThemeContext } from '../context/ThemeContext';
-import { Sparkles, History, Mic, Image, Moon, Sun, FileText, ArrowRight, Shield, Zap, Terminal, Globe, Cpu } from 'lucide-react';
+import { useContext } from 'react';
+import { Mic, Image, Moon, Sun, FileText, ArrowRight, Shield, Zap, Terminal, Globe, Cpu } from 'lucide-react';
 
 const LandingPage = () => {
-  const { user } = useContext(AuthContext);
   const { darkMode, toggleTheme } = useContext(ThemeContext);
   const navigate = useNavigate();
 
   const handleStartChat = () => {
-    if (user) {
-      navigate('/chat');
-    } else {
-      navigate('/login');
-    }
+    navigate('/chat');
   };
 
   return (
@@ -55,29 +50,13 @@ const LandingPage = () => {
             {darkMode ? <Sun className="w-4 h-4 text-brandRed-400" /> : <Moon className="w-4 h-4" />}
           </button>
           
-          {user ? (
-            <Link
-              to="/chat"
-              className="btn-glass-red btn-glass-red-sm text-xs uppercase tracking-wider"
-            >
-              Start Session
-            </Link>
-          ) : (
-            <>
-              <Link
-                to="/login"
-                className="px-4 py-2 text-slate-400 hover:text-white font-bold transition-colors text-xs uppercase tracking-wider"
-              >
-                Log In
-              </Link>
-              <Link
-                to="/register"
-                className="btn-glass-red btn-glass-red-sm text-xs uppercase tracking-wider"
-              >
-                Initialize
-              </Link>
-            </>
-          )}
+          {/* Single CTA button - go straight to chat */}
+          <button
+            onClick={handleStartChat}
+            className="btn-glass-red btn-glass-red-sm text-xs uppercase tracking-wider"
+          >
+            Start Session
+          </button>
         </div>
       </header>
 
